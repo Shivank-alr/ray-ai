@@ -214,6 +214,22 @@ div[data-testid="stChatInput"] textarea::placeholder {
 div[data-testid="stChatInput"] {
     background-color: #1C1D35 !important;
 }
+/* Fix white patch inside AI Tutor input */
+div[data-testid="stChatInput"] [data-baseweb="textarea"],
+div[data-testid="stChatInput"] [data-baseweb="base-input"],
+div[data-testid="stChatInput"] textarea {
+    background: #1C1D35 !important;
+    background-color: #1C1D35 !important;
+    color: #F5F4FF !important;
+    -webkit-text-fill-color: #F5F4FF !important;
+    border-color: #9270FF !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stChatInput"] [data-baseweb="textarea"] *,
+div[data-testid="stChatInput"] [data-baseweb="base-input"] * {
+    background-color: transparent !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
