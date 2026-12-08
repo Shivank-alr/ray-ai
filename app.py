@@ -252,23 +252,63 @@ API_KEY = get_api_key()
 MODEL = "gemini-3.5-flash-lite"
 
 def ask_ray(prompt):
+    import time
+
     if not API_KEY:
         raise RuntimeError(
             "Gemini API key is missing. Add GEMINI_API_KEY to "
             ".streamlit/secrets.toml locally or to Streamlit Cloud Secrets."
         )
+
     if st.session_state.requests_this_session >= 30:
         raise RuntimeError(
             "This session has reached its 30-request safety limit. "
             "Start a fresh session later."
         )
+
     client = genai.Client(api_key=API_KEY)
-    response = client.models.generate_content(model=MODEL, contents=prompt)
-    st.session_state.requests_this_session += 1
-    answer = getattr(response, "text", None)
-    if not answer:
-        raise RuntimeError("The AI returned an empty response. Please try again.")
-    return answer
+
+    for attempt in range(4):
+        try:
+            response = client.models.generate_content(
+                model=MODEL,
+                contents=prompt
+            )
+
+            answer = getattr(response, "text", None)
+
+            if not answer:
+                raise RuntimeError(
+                    "The AI returned an empty response. Please try again."
+                )
+
+            st.session_state.requests_this_session += 1
+            return answer
+
+        except RuntimeError:
+            raise
+
+        except Exception as error:
+            error_code = getattr(error, "code", None)
+            error_text = str(error)
+
+            temporary_error = (
+                error_code in [429, 500, 502, 503, 504]
+                or any(code in error_text for code in [
+                    "429", "500", "502", "503", "504"
+                ])
+            )
+
+            if not temporary_error:
+                raise
+
+            if attempt == 3:
+                raise RuntimeError(
+                    "Gemini is currently busy. Please wait a minute "
+                    "and try again."
+                ) from error
+
+            time.sleep(2 ** attempt)
 
 # -------------------- SIDEBAR --------------------
 with st.sidebar:
