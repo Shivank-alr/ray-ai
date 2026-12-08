@@ -230,6 +230,17 @@ div[data-testid="stChatInput"] [data-baseweb="textarea"] *,
 div[data-testid="stChatInput"] [data-baseweb="base-input"] * {
     background-color: transparent !important;
 }
+/* Force the entire AI Tutor input area to Midnight Violet */
+div[data-testid="stChatInput"] textarea,
+div[data-testid="stChatInput"] [data-baseweb="textarea"],
+div[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: #1C1D35 !important;
+    background-color: #1C1D35 !important;
+    color: #F5F4FF !important;
+    -webkit-text-fill-color: #F5F4FF !important;
+    border: none !important;
+    box-shadow: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
