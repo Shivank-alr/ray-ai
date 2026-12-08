@@ -348,11 +348,16 @@ elif page == "Study Planner":
 
 # -------------------- PRACTICE ZONE --------------------
 elif page == "Practice Zone":
-        st.title("🎯 Practice Zone")
+    st.title("🎯 Practice Zone")
     st.caption("Generate a practice set with answers and explanations.")
-    topic = st.text_input("Topic to practise", placeholder="Example: Quadratic Equations")
+
+    topic = st.text_input(
+        "Topic to practise",
+        placeholder="Example: Quadratic Equations"
+    )
     difficulty = st.selectbox("Difficulty", ["Easy", "Medium", "Hard"])
     count = st.selectbox("Number of questions", [5, 10, 15])
+
     if st.button("Generate Practice Set", use_container_width=True):
         if not topic.strip():
             st.warning("Enter a topic first.")
@@ -370,6 +375,7 @@ Do not include ambiguous questions.
                     st.session_state.quiz_result = ask_ray(prompt)
                 except Exception as exc:
                     st.error(str(exc))
+
     if st.session_state.quiz_result:
         st.divider()
         st.markdown(st.session_state.quiz_result)
@@ -378,8 +384,8 @@ Do not include ambiguous questions.
             data=st.session_state.quiz_result,
             file_name="RAY_practice_set.txt",
             mime="text/plain",
-        )
-
+        ) 
+    
 # -------------------- FOOTER --------------------
 st.divider()
 st.markdown(
