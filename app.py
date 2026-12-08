@@ -348,7 +348,7 @@ Keep the level appropriate and flag any syllabus-specific uncertainty.
 
 # -------------------- PRACTICE ZONE --------------------
     elif page == "Practice Zone":
-    st.title("🎯 Practice Zone")
+        st.title("🎯 Practice Zone")
     st.caption("Generate a practice set with answers and explanations.")
     topic = st.text_input("Topic to practise", placeholder="Example: Quadratic Equations")
     difficulty = st.selectbox("Difficulty", ["Easy", "Medium", "Hard"])
