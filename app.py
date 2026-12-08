@@ -252,6 +252,99 @@ Keep the level appropriate and flag any syllabus-specific uncertainty.
             file_name="RAY_study_notes.txt",
             mime="text/plain",
         )
+# ---------------- STUDY PLANNER ----------------
+    elif page == "Study Planner":
+        from datetime import date, timedelta
+
+        st.title("📅 Study Planner")
+        st.caption("Create your personalised study timetable with RAY.")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            exam_date = st.date_input(
+                "Exam date",
+                value=date.today() + timedelta(days=7),
+                min_value=date.today() + timedelta(days=1)
+            )
+            hours = st.slider("Daily study hours", 1, 10, 3)
+
+        with col2:
+            study_days = st.multiselect(
+                "Available days",
+                ["Monday", "Tuesday", "Wednesday", "Thursday",
+                 "Friday", "Saturday", "Sunday"],
+                default=["Monday", "Tuesday", "Wednesday",
+                         "Thursday", "Friday", "Saturday", "Sunday"]
+            )
+
+        st.divider()
+        st.subheader("📚 Your syllabus")
+
+        syllabus = st.text_area(
+            "Enter subjects and chapters",
+            placeholder="Science: Electricity, Light, Heredity\nMaths: Triangles, Circles",
+            height=150
+        )
+
+        if st.button("✨ Generate My Study Plan", use_container_width=True):
+            subjects = []
+
+            for line in syllabus.splitlines():
+                if ":" in line:
+                    subject, chapters = line.split(":", 1)
+                    for chapter in chapters.split(","):
+                        if chapter.strip():
+                            subjects.append((subject.strip(), chapter.strip()))
+
+            if not subjects:
+                st.warning("Please enter your subjects and chapters.")
+            elif not study_days:
+                st.warning("Please select your available days.")
+            else:
+                available_dates = []
+                current = date.today() + timedelta(days=1)
+
+                while current <= exam_date:
+                    if current.strftime("%A") in study_days:
+                        available_dates.append(current)
+                    current += timedelta(days=1)
+
+                if not available_dates:
+                    st.warning("No available study days before your exam.")
+                else:
+                    prompt = f"""
+                    Create a realistic Class 10 CBSE study timetable.
+
+                    Exam date: {exam_date}
+                    Daily study hours: {hours}
+                    Syllabus: {subjects}
+                    Available dates: {available_dates}
+
+                    Distribute chapters across the dates.
+                    Prioritise difficult chapters.
+                    Include revision, practice questions and breaks.
+                    Do not overload any day.
+                    Format clearly using Markdown.
+                    """
+
+                    with st.spinner("RAY is preparing your timetable..."):
+                        try:
+                            st.session_state.planner_result = ask_ray(prompt)
+                        except Exception as exc:
+                            st.error(str(exc))
+
+        if st.session_state.planner_result:
+            st.divider()
+            st.subheader("📅 Your Personalised Study Plan")
+            st.markdown(st.session_state.planner_result)
+
+            st.download_button(
+                "📥 Download Study Plan",
+                data=st.session_state.planner_result,
+                file_name="RAY_Study_Plan.txt",
+                mime="text/plain"
+            )   
 
 # -------------------- PRACTICE ZONE --------------------
 elif page == "Practice Zone":
