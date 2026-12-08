@@ -147,6 +147,11 @@ with st.sidebar:
 
 # -------------------- DASHBOARD --------------------
 if page == "Dashboard":
+    st.header("RAY AI - Your Smart Study Companion")
+    st.text(
+    "Learn smarter with RAY AI. Get AI-powered tutoring, "
+    "smart notes, personalised practice and study assistance."
+    )
     st.markdown("""
 <div class="hero">
   <div class="hero-kicker">✦ YOUR PERSONAL LEARNING SPACE</div>
