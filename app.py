@@ -198,21 +198,33 @@ div[data-testid="stChatInput"] textarea {
 div[data-testid="stChatInput"] textarea::placeholder {
     color: #A5A4BD !important;
 }
-/* Fix AI Tutor typing box */
-div[data-testid="stChatInput"] textarea {
+/* RAY - Complete AI Tutor Input Styling */
+div[data-testid="stChatInput"] {
+    background: #1C1D35 !important;
+    border: 1px solid #9270FF !important;
+    border-radius: 15px !important;
+}
+
+div[data-testid="stChatInput"] [data-baseweb="textarea"],
+div[data-testid="stChatInput"] [data-baseweb="base-input"],
+div[data-testid="stChatInput"] [data-baseweb="textarea"] > div {
+    background: #1C1D35 !important;
     background-color: #1C1D35 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stChatInput"] textarea {
+    background: transparent !important;
     color: #F5F4FF !important;
     -webkit-text-fill-color: #F5F4FF !important;
-    caret-color: #9270FF !important;
+    caret-color: #C4B5FD !important;
 }
 
 div[data-testid="stChatInput"] textarea::placeholder {
     color: #A5A4BD !important;
     -webkit-text-fill-color: #A5A4BD !important;
 }
-
-div[data-testid="stChatInput"] {
-    background-color: #1C1D35 !important;
 }
 </style>
 """, unsafe_allow_html=True)
