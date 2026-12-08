@@ -129,7 +129,7 @@ with st.sidebar:
     st.divider()
     page = st.radio(
         "NAVIGATION",
-        ["Dashboard", "AI Tutor", "Smart Notes", "Practice Zone", "Study Planner"],
+        ["Dashboard", "AI Tutor", "Smart Notes", "Study Planner", "Practice Zone"],
         label_visibility="visible",
     )
     st.divider()
