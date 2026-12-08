@@ -439,35 +439,32 @@ Keep the level appropriate and flag any syllabus-specific uncertainty.
                     st.session_state.notes_result = ask_ray(prompt)
                 except Exception as exc:
                     st.error(str(exc))
-    if st.session_state.notes_result:
-    st.divider()
+        if st.session_state.notes_result:
+        st.divider()
 
-    import re
+        import re
 
-    notes = st.session_state.notes_result
+        notes = st.session_state.notes_result
 
-    # Fix escaped formatting and line breaks
-    notes = notes.replace("\\n", "\n")
-    notes = notes.replace("\\t", "    ")
-    notes = notes.replace("\\\\", "\\")
+        notes = notes.replace("\\n", "\n")
+        notes = notes.replace("\\t", "    ")
+        notes = notes.replace("\\\\", "\\")
 
-    # Restore Markdown formatting
-    notes = re.sub(r"\\([#*_|`])", r"\1", notes)
+        notes = re.sub(r"\\([#*_|`])", r"\1", notes)
 
-    # Convert LaTeX delimiters to Streamlit-compatible math
-    notes = notes.replace("\\(", "$")
-    notes = notes.replace("\\)", "$")
-    notes = notes.replace("\\[", "$$")
-    notes = notes.replace("\\]", "$$")
+        notes = notes.replace("\\(", "$")
+        notes = notes.replace("\\)", "$")
+        notes = notes.replace("\\[", "$$")
+        notes = notes.replace("\\]", "$$")
 
-    st.markdown(notes)
+        st.markdown(notes)
 
-    st.download_button(
-        "Download notes as TXT",
-        data=notes,
-        file_name="RAY_study_notes.txt",
-        mime="text/plain",
-    )
+        st.download_button(
+            "Download notes as TXT",
+            data=notes,
+            file_name="RAY_study_notes.txt",
+            mime="text/plain",
+        )
 # -------------------- PRACTICE ZONE --------------------
 elif page == "Practice Zone":
     st.title("🎯 Practice Zone")
