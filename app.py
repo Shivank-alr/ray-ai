@@ -82,6 +82,7 @@ defaults = {
     "messages": [],
     "notes_result": "",
     "quiz_result": "",
+    "planner_result": "",
     "requests_this_session": 0,
 }
 for key, value in defaults.items():
@@ -128,7 +129,7 @@ with st.sidebar:
     st.divider()
     page = st.radio(
         "NAVIGATION",
-        ["Dashboard", "AI Tutor", "Smart Notes", "Practice Zone"],
+        ["Dashboard", "AI Tutor", "Smart Notes", "Practice Zone", "Study Planner"],
         label_visibility="visible",
     )
     st.divider()
