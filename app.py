@@ -5,7 +5,7 @@ from google import genai
 # -------------------- PAGE --------------------
 st.set_page_config(
     page_title="RAY AI | Your Smart Study Companion",
-    page_icon="✦",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
 )
