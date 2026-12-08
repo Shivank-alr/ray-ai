@@ -198,6 +198,22 @@ div[data-testid="stChatInput"] textarea {
 div[data-testid="stChatInput"] textarea::placeholder {
     color: #A5A4BD !important;
 }
+/* Fix AI Tutor typing box */
+div[data-testid="stChatInput"] textarea {
+    background-color: #1C1D35 !important;
+    color: #F5F4FF !important;
+    -webkit-text-fill-color: #F5F4FF !important;
+    caret-color: #9270FF !important;
+}
+
+div[data-testid="stChatInput"] textarea::placeholder {
+    color: #A5A4BD !important;
+    -webkit-text-fill-color: #A5A4BD !important;
+}
+
+div[data-testid="stChatInput"] {
+    background-color: #1C1D35 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
