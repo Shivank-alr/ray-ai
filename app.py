@@ -157,6 +157,24 @@ hr { border-color:#303151; }
   .hero { padding: 17px !important; }
   .ray-card { padding: 15px !important; }
 }
+/* RAY - Streamlit Header Fix */
+header[data-testid="stHeader"] {
+    background: #111225 !important;
+    border-bottom: 1px solid #292744 !important;
+}
+
+div[data-testid="stToolbar"] {
+    background: #111225 !important;
+}
+
+div[data-testid="stDecoration"] {
+    background: #9270FF !important;
+}
+
+/* Improve muted text contrast */
+div[data-testid="stText"] {
+    color: #A5A4BD !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
