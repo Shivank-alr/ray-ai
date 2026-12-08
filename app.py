@@ -253,7 +253,7 @@ Keep the level appropriate and flag any syllabus-specific uncertainty.
             mime="text/plain",
         )
 # ---------------- STUDY PLANNER ----------------
-    elif page == "Study Planner":
+elif page == "Study Planner":
         from datetime import date, timedelta
 
         st.title("📅 Study Planner")
@@ -347,7 +347,7 @@ Keep the level appropriate and flag any syllabus-specific uncertainty.
             )   
 
 # -------------------- PRACTICE ZONE --------------------
-    elif page == "Practice Zone":
+elif page == "Practice Zone":
         st.title("🎯 Practice Zone")
     st.caption("Generate a practice set with answers and explanations.")
     topic = st.text_input("Topic to practise", placeholder="Example: Quadratic Equations")
