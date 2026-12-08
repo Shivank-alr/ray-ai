@@ -7,7 +7,7 @@ st.set_page_config(
     page_title="RAY AI | Your Smart Study Companion",
     page_icon="✨",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 # -------------------- THEME + RESPONSIVE CSS --------------------
@@ -69,10 +69,93 @@ div.stButton > button:hover { background:#7958E8; color:#fff; border:0; }
 }
 hr { border-color:#303151; }
 .small-muted { color:#9694B2; font-size:12px; text-align:center; padding:12px; }
-@media (max-width: 700px) {
-  .hero { padding:22px; border-radius:17px; }
-  .ray-card { min-height:unset; margin-bottom:10px; }
-  [data-testid="stSidebar"] { min-width: min(82vw, 310px); }
+/* Keep the desktop layout unchanged; adapt the app on phones/tablets. */
+@media (max-width: 768px) {
+  /* Use the full available phone width and prevent horizontal page overflow. */
+  .main .block-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  [data-testid="stAppViewContainer"],
+  [data-testid="stMain"],
+  section.main,
+  .stApp {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Streamlit's desktop columns become a vertical stack on narrow screens. */
+  [data-testid="stHorizontalBlock"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+  [data-testid="column"],
+  [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  .hero {
+    padding: 20px !important;
+    border-radius: 17px;
+    overflow-wrap: anywhere;
+  }
+  .hero h1 { font-size: clamp(27px, 8vw, 38px) !important; }
+  .hero p { font-size: 15px !important; }
+  .ray-card {
+    min-height: unset !important;
+    height: auto !important;
+    margin-bottom: 10px;
+    padding: 18px !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Inputs, chat box, and buttons should fit the screen. */
+  .stTextInput, .stTextArea, [data-testid="stChatInput"],
+  [data-testid="stChatInput"] > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  div.stButton, div.stDownloadButton,
+  div.stButton > button, div.stDownloadButton > button {
+    max-width: 100% !important;
+  }
+  [data-testid="stChatInput"] textarea {
+    font-size: 16px !important;
+  }
+  h1 { font-size: clamp(28px, 8vw, 38px) !important; }
+  h2 { font-size: clamp(23px, 6vw, 30px) !important; }
+  h3 { font-size: 20px !important; }
+
+  /* Allow long AI answers and code snippets to wrap instead of widening the page. */
+  [data-testid="stMarkdownContainer"],
+  [data-testid="stMarkdownContainer"] p,
+  [data-testid="stMarkdownContainer"] li {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  pre, code {
+    max-width: 100% !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+  }
+  .small-muted { padding: 10px 4px; }
+}
+
+/* Slightly tighter spacing on very small phones. */
+@media (max-width: 420px) {
+  .main .block-container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  .hero { padding: 17px !important; }
+  .ray-card { padding: 15px !important; }
 }
 </style>
 """, unsafe_allow_html=True)
