@@ -175,6 +175,29 @@ div[data-testid="stDecoration"] {
 div[data-testid="stText"] {
     color: #A5A4BD !important;
 }
+/* RAY - Bottom Chat Bar Fix */
+div[data-testid="stBottom"] {
+    background-color: #111225 !important;
+}
+
+div[data-testid="stBottom"] > div {
+    background-color: #111225 !important;
+}
+
+div[data-testid="stChatInput"] {
+    background-color: #1C1D35 !important;
+    border: 1px solid #9270FF !important;
+    border-radius: 12px !important;
+}
+
+div[data-testid="stChatInput"] textarea {
+    color: #F5F4FF !important;
+    caret-color: #C4B5FD !important;
+}
+
+div[data-testid="stChatInput"] textarea::placeholder {
+    color: #A5A4BD !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
