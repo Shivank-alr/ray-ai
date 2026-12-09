@@ -197,6 +197,26 @@ hr {
     color: #9694B2;
     font-size: 12px;
     text
+    /* FIX BOTTOM AREA BEHIND CHAT INPUT */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {
+    background: #111225 !important;
+    border-top: none !important;
+}
+
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] textarea,
+[data-baseweb="textarea"] {
+    background: #1C1D35 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: #454567 !important;
+}
+
+[data-testid="stBottom"]::before {
+    background: #111225 !important;
+}
 
 </style>
 """, unsafe_allow_html=True)
