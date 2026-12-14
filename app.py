@@ -3,9 +3,8 @@ import streamlit as st
 from google import genai
 
 # -------------------- PAGE --------------------
-<meta name="google-site-verification" content="tgHC6QcihiaGIT1HPM7p607VDcB6W_PCt1Anv0GrAx4" />
-
 st.set_page_config(
+    <meta name="google-site-verification" content="tgHC6QcihiaGIT1HPM7p607VDcB6W_PCt1Anv0GrAx4" />
     page_title="RAY | Learn Brighter",
     page_icon="✨",
     layout="wide",
