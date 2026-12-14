@@ -4,7 +4,6 @@ from google import genai
 
 # -------------------- PAGE --------------------
 st.set_page_config(
-    analytics.js
     page_title="RAY | Learn Brighter",
     page_icon="✨",
     layout="wide",
